@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Attendance Report - Al Dhaher C3 School</title>
+    <style>
+        :root {
+            /* UAE Flag Colors */
+            --uae-red: #CE1126;
+            --uae-green: #00732F;
+            --uae-white: #FFFFFF;
+            --uae-black: #000000;
+            
+            --primary-color: #00732F; /* Green theme */
+            --secondary-color: #CE1126; /* Red accents */
+            --text-color: #222;
+            --bg-color: #f0f4f2;
+            --timer-bg: #e6f2eb;
+            --timer-text: #005a25;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 10px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 0 30px 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            max-width: 1400px; /* Widened slightly for larger fonts */
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+        }
+
+        /* UAE Flag Banner at the very top */
+        .uae-flag-banner {
+            display: flex;
+            height: 14px;
+            width: calc(100% + 60px);
+            margin-left: -30px;
+            margin-right: -30px;
+            margin-bottom: 20px;
+        }
+        .uae-red-block { width: 20%; background-color: var(--uae-red); }
+        .uae-stripes { width: 80%; display: flex; flex-direction: column; }
+        .uae-green-stripe { height: 33.33%; background-color: var(--uae-green); }
+        .uae-white-stripe { height: 33.33%; background-color: #f8f8f8; }
+        .uae-black-stripe { height: 33.33%; background-color: var(--uae-black); }
+
+        /* Header Styling */
+        .header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 22px; /* Increased */
+            margin: 2px 0;
+            color: var(--primary-color);
+        }
+
+        .header h2 {
+            font-size: 18px; /* Increased */
+            margin: 2px 0;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .arabic-text {
+            direction: rtl;
+            font-family: 'Cairo', Arial, sans-serif;
+        }
+
+        /* Timer Styling - Made Larger and Centered */
+        .timer-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            margin-top: 10px;
+        }
+        
+        .timer-container {
+            background-color: var(--timer-bg);
+            border: 3px solid var(--primary-color);
+            padding: 15px 40px; /* Increased padding */
+            border-radius: 50px;
+            text-align: center;
+            display: flex;
+            flex-direction: column; /* Stacked for more emphasis */
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 10px rgba(0, 115, 47, 0.15);
+        }
+
+        .timer-display {
+            font-size: 42px; /* Much larger */
+            font-weight: bold;
+            color: var(--timer-text);
+            font-family: monospace;
+            letter-spacing: 2px;
+        }
+
+        .timer-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 25px; /* Larger button */
+            font-size: 16px; /* Larger text */
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .timer-btn:hover { background-color: #005221; }
+
+        /* Form Grid Layout - Side by Side */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px; /* Slightly more gap */
+            flex-grow: 1;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 15px; /* Increased */
+            color: #444;
+        }
+
+        select, input[type="date"], input[type="text"] {
+            width: 100%;
+            padding: 10px; /* Increased padding */
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px; /* Increased font */
+            box-sizing: border-box;
+            background-color: #fff;
+            transition: border-color 0.3s;
+        }
+
+        select:focus, input[type="date"]:focus, input[type="text"]:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 4px rgba(0, 115, 47, 0.3);
+        }
+
+        /* Footer Administration */
+        .admin-footer {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px dashed #ccc;
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px; /* Increased */
+            font-weight: 600;
+            color: #555;
+        }
+
+        .admin-block.left { text-align: left; }
+        .admin-block.right { text-align: right; direction: rtl; }
+
+        /* Buttons & Copyright */
+        .action-row {
+            display: flex;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .print-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 50px; /* Larger button */
+            font-size: 18px; /* Larger font */
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 3px 6px rgba(206, 17, 38, 0.3);
+        }
+
+        .print-btn:hover {
+            background-color: #a80e1f;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px; /* Increased */
+            color: #777;
+            width: 100%;
+        }
+
+        /* Print Media Styles */
+        @media print {
+            body { height: auto; background-color: #fff; padding: 0; }
+            .container { box-shadow: none; padding: 0; max-width: 100%; height: auto; }
+            .print-btn, .timer-wrapper { display: none; }
+            .uae-flag-banner { display: flex !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            select, input[type="date"], input[type="text"] {
+                border: none;
+                border-bottom: 1px solid #000;
+                appearance: none;
+                -webkit-appearance: none;
+                padding: 2px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Decorative UAE Flag Banner -->
+        <div class="uae-flag-banner">
+            <div class="uae-red-block"></div>
+            <div class="uae-stripes">
+                <div class="uae-green-stripe"></div>
+                <div class="uae-white-stripe"></div>
+                <div class="uae-black-stripe"></div>
+            </div>
+        </div>
+
+        <!-- Ministry, School Header -->
+        <div class="header">
+            <div class="header-content">
+                <div style="text-align: left;">
+                    <h1>Ministry of Education</h1>
+                    <h2>Al Dhaher C3 School _ Girls</h2>
+                </div>
+                
+                <div class="arabic-text" style="text-align: right;">
+                    <h1>وزارة التربية والتعليم</h1>
+                    <h2>مدرسة الظاهر حلقة ثالثة _ بنات</h2>
+                </div>
+            </div>
+            <h3 style="margin-top: 15px; margin-bottom: 5px; color: var(--text-color); letter-spacing: 0.5px; font-size: 20px;">اختبارات نهاية الفصل الدراسي الثالث للعام الدراسي 2025 _ 2025</h3>
+        </div>
+
+        <!-- Countdown Timer -->
+        <div class="timer-wrapper">
+            <div class="timer-container">
+                <div class="timer-display" id="timeDisplay">00:00:00</div>
+                <button class="timer-btn" onclick="startExamTimer()">Start Timer / ابدأ المؤقت</button>
+            </div>
+        </div>
+
+        <!-- Main Form (Grid Layout - No Scroll Needed) -->
+        <form id="examForm">
+            <div class="form-grid">
+                
+                <!-- Row 1 -->
+                <div class="form-group">
+                    <label for="classSelect">Select Class / اختر الصف:</label>
+                    <select id="classSelect" required>
+                        <option value="" disabled selected>-- Choose Class --</option>
+                        <option value="10 General">10 General</option>
+                        <option value="11 ADV 1">11 ADV 1</option>
+                        <option value="11 ADV 2">11 ADV 2</option>
+                        <option value="11 G1">11 G1</option>
+                        <option value="11 G2">11 G2</option>
+                        <option value="11 G3">11 G3</option>
+                        <option value="11 G4">11 G4</option>
+                        <option value="11 G5">11 G5</option>
+                        <option value="11 G6">11 G6</option>
+                        <option value="11 G7">11 G7</option>
+                        <option value="12 Elite">12 Elite</option>
+                        <option value="12 ADV">12 ADV</option>
+                        <option value="12 G1">12 G1</option>
+                        <option value="12 G2">12 G2</option>
+                        <option value="12 G3">12 G3</option>
+                        <option value="12 G4">12 G4</option>
+                        <option value="12 G5">12 G5</option>
+                        <option value="11 SEN">11 SEN</option>
+                        <option value="12 SEN">12 SEN</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="daySelect">Select Day / اختر اليوم:</label>
+                    <select id="daySelect" required>
+                        <option value="" disabled selected>-- Choose Day --</option>
+                        <option value="Monday">Monday / الاثنين</option>
+                        <option value="Tuesday">Tuesday / الثلاثاء</option>
+                        <option value="Wednesday">Wednesday / الأربعاء</option>
+                        <option value="Thursday">Thursday / الخميس</option>
+                        <option value="Friday">Friday / الجمعة</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="examDate">Select Date / اختر التاريخ:</label>
+                    <input type="date" id="examDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="examTiming">Test Timing / توقيت الاختبار:</label>
+                    <select id="examTiming" required>
+                        <option value="" disabled selected>-- Choose Timing --</option>
+                        <option value="120">09:00 AM - 11:00 AM</option>
+                        <option value="120">12:00 PM - 02:00 PM</option>
+                        <option value="90">12:00 PM - 01:30 PM (English Writing)</option>
+                        <option value="60">01:30 PM - 02:30 PM (English Reading)</option>
+                        <option value="custom">Other / وقت آخر</option>
+                    </select>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="form-group">
+                    <label for="examSubject">Subject / المادة الدراسية:</label>
+                    <select id="examSubject" required>
+                        <option value="" disabled selected>-- Choose Subject --</option>
+                        <option value="Arabic">Arabic / اللغة العربية</option>
+                        <option value="English">English / اللغة الإنجليزية</option>
+                        <option value="Mathematics">Mathematics / الرياضيات</option>
+                        <option value="Physics">Physics / الفيزياء</option>
+                        <option value="Chemistry">Chemistry / الكيمياء</option>
+                        <option value="Biology">Biology / الأحياء</option>
+                        <option value="Islamic Studies">Islamic Studies / التربية الإسلامية</option>
+                        <option value="Social Studies">Social Studies / الدراسات الاجتماعية</option>
+                        <option value="Other">Other / مادة أخرى</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="totalStudents">Total Students / الإجمالي:</label>
+                    <select id="totalStudents" required><option value="" disabled selected>-</option></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="presentStudents">Present / الحضور:</label>
+                    <select id="presentStudents" required><option value="" disabled selected>-</option></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="absentStudents">Absent / الغياب:</label>
+                    <select id="absentStudents" required><option value="" disabled selected>-</option></select>
+                </div>
+
+                <!-- Row 3 (Invigilators) -->
+                <div class="form-group">
+                    <label>Invigilator 1 / الملاحظ الأول:</label>
+                    <input type="text" placeholder="Name / الاسم" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Invigilator 2 / الملاحظ الثاني:</label>
+                    <input type="text" placeholder="Name / الاسم" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Invigilator 3 / الملاحظ الثالث:</label>
+                    <input type="text" placeholder="Name / الاسم" required>
+                </div>
+            </div>
+
+            <div class="action-row">
+                <button type="button" class="print-btn" onclick="window.print()">Print / Save Report</button>
+            </div>
+        </form>
+
+        <!-- Administration Footer Info -->
+        <div class="admin-footer">
+            <div class="admin-block left">
+                Principal name: Hamda Al Neyadi<br>
+                Cluster manager: Ali Al Bdwawi
+            </div>
+            <div class="admin-block right">
+                مديرة المدرسة: حمدة النيادي<br>
+                مدير النطاق: علي البدواوي
+            </div>
+        </div>
+
+        <!-- Personal Professional Footnote -->
+        <div class="copyright">
+            &copy; 2026 Designed by AI & Tech. teacher: Eng. Fatima Abuelelaa Ibrahim
+        </div>
+    </div>
+
+    <!-- JavaScript logic -->
+    <script>
+        // Populate drop-down numbers 0-35
+        function populateDropdown(elementId) {
+            const selectElement = document.getElementById(elementId);
+            for (let i = 0; i <= 35; i++) {
+                const option = document.createElement('option');
+                option.value = i;
+                option.textContent = i;
+                selectElement.appendChild(option);
+            }
+        }
+
+        populateDropdown('totalStudents');
+        populateDropdown('presentStudents');
+        populateDropdown('absentStudents');
+
+        // Timer Logic
+        let countdown;
+        function startExamTimer() {
+            clearInterval(countdown); // clear any existing timer
+            
+            const timingSelect = document.getElementById("examTiming").value;
+            let durationInMinutes = parseInt(timingSelect);
+
+            if (!timingSelect || timingSelect === "custom") {
+                alert("Please select a specific Test Timing first! / يرجى تحديد توقيت الاختبار أولاً!");
+                return;
+            }
+
+            let timeRemaining = durationInMinutes * 60; // Convert to seconds
+            const display = document.getElementById("timeDisplay");
+
+            countdown = setInterval(function () {
+                let hours = Math.floor(timeRemaining / 3600);
+                let minutes = Math.floor((timeRemaining % 3600) / 60);
+                let seconds = timeRemaining % 60;
+
+                let h = hours < 10 ? "0" + hours : hours;
+                let m = minutes < 10 ? "0" + minutes : minutes;
+                let s = seconds < 10 ? "0" + seconds : seconds;
+
+                display.textContent = h + ":" + m + ":" + s;
+
+                if (timeRemaining <= 0) {
+                    clearInterval(countdown);
+                    display.textContent = "00:00:00";
+                    display.style.color = "var(--uae-red)";
+                    alert("Test time is over! / انتهى وقت الاختبار!");
+                }
+                timeRemaining--;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
